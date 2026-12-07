@@ -15,7 +15,7 @@ jobs:
           java-version: '17'
       - name: Unzip project
         run: |
-             unzip -o *.zip -d app-src
+           unzip -o "*.zip" -d app-src
           ls -R app-src | head -n 100
       - name: Build APK
         run: |
