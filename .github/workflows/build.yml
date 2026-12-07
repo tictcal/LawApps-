@@ -23,6 +23,12 @@ jobs:
           echo "Found gradle in $APP_DIR"
           cd "$APP_DIR"
           chmod +x gradlew
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -d "CN=Android Debug,O=Android,C=US"
+          fi
+          cp debug.keystore ../debug.keystore || true
+          sudo mkdir -p /app-src
+          sudo cp debug.keystore /app-src/debug.keystore || true
           ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
