@@ -1,0 +1,19 @@
+workflows:
+  android-workflow:
+    name: Android Workflow
+    max_build_duration: 60
+    instance_type: mac_mini_m1
+    environment:
+      java: 17
+    scripts:
+      - name: Unzip and Build APK
+        script: |
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          echo "Unzipping $ZIP_FILE"
+          unzip -o "$ZIP_FILE"
+          PROJECT_DIR=$(find . -maxdepth 2 -name "gradlew" -exec dirname {} \; | head -n 1)
+          echo "Project in $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          ./gradlew assembleDebug
+    artifacts:
+      - "**/*.apk"
