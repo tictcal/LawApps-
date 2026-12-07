@@ -1,6 +1,6 @@
 name: Build APK
 
-on:
+"on":
   workflow_dispatch:
 
 jobs:
@@ -15,7 +15,7 @@ jobs:
           java-version: '17'
       - name: Unzip project
         run: |
-           unzip -o "*.zip" -d app-src
+          for f in ./*.zip; do unzip -o "$f" -d app-src; done
           ls -R app-src | head -n 100
       - name: Build APK
         run: |
